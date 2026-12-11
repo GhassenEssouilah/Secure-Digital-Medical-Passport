@@ -370,3 +370,9 @@ The two non-sensitive slide excerpts below illustrate the STM32 AES-128-CBC fram
 
 - **Author:** Ghassen Essouilah ([GitHub Repository](https://github.com/GhassenEssouilah/Secure-Digital-Medical-Passport))
 - **Context:** Academic biomedical engineering & embedded systems project demonstrating secure hardware-to-cloud patient record access across STM32 firmware, ESP32 networking, Python Flask cryptography, and React/Supabase web architecture.
+
+---
+
+## 13. License
+
+This project's original source code and documentation are licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details. Third-party dependencies, SDKs, HAL drivers, and external libraries included or referenced in the repository retain their own respective licenses.
