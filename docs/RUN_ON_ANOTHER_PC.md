@@ -29,7 +29,7 @@ py app.py --hash-pin
 # Paste the generated "UID": "pbkdf2_sha256$..." entry into uid_pin_db.json
 ```
 
-Set required environment variables (matching STM32 `SP_AES_KEY_LITERAL` and your SMTP credentials):
+Set required environment variables in your shell (note: `app.py` reads `os.environ` directly and does not auto-load `.env`). Ensure `AES_KEY` matches STM32 `SP_AES_KEY_LITERAL` and supply your SMTP credentials:
 
 ```powershell
 $env:AES_KEY="REPLACE_WITH_16_CHAR_KEY"
@@ -69,31 +69,31 @@ Open `http://localhost:8080` in a browser.
 ## 4) ESP32 Setup
 
 1. Open `esp32\secure_passport_esp32\secure_passport_esp32.ino` in Arduino IDE.
-2. Copy `arduino_secrets.example.h` $\rightarrow$ `arduino_secrets.h` in that sketch folder.
+2. Copy `arduino_secrets.example.h` → `arduino_secrets.h` in that sketch folder.
 3. Fill in `SECRET_WIFI_SSID`, `SECRET_WIFI_PASS`, and `SECRET_SERVER_HOST_PRIMARY` (backend PC's LAN/hotspot IP).
 4. Flash to ESP32 and open Serial Monitor at `115200`.
 
 ## 5) STM32 Setup
 
-1. Copy `firmware\stm32\Core\Inc\secrets.example.h` $\rightarrow$ `firmware\stm32\Core\Inc\secrets.h`.
+1. Copy `firmware\stm32\Core\Inc\secrets.example.h` → `firmware\stm32\Core\Inc\secrets.h`.
 2. Set `SP_AES_KEY_LITERAL` to the exact same 16 ASCII bytes as `AES_KEY` in the backend.
 3. Open `firmware\stm32` in STM32CubeIDE, build (`Debug`), and flash to STM32F429I-Discovery.
 
 ## 6) Verified Hardware Wiring
 
-### RC522 $\rightarrow$ STM32F429I-Discovery (`SPI4`)
-- `SDA / SS` $\rightarrow$ `PB4`
-- `SCK` $\rightarrow$ `PE2`
-- `MISO` $\rightarrow$ `PE5`
-- `MOSI` $\rightarrow$ `PE6`
-- `RST` $\rightarrow$ `PB7`
-- `3.3V` $\rightarrow$ `3.3V` (do NOT connect to 5V)
-- `GND` $\rightarrow$ `GND`
+### RC522 → STM32F429I-Discovery (`SPI4`)
+- `SDA / SS` → `PB4`
+- `SCK` → `PE2`
+- `MISO` → `PE5`
+- `MOSI` → `PE6`
+- `RST` → `PB7`
+- `3.3V` → `3.3V` (do NOT connect to 5V)
+- `GND` → `GND`
 
-### STM32 $\leftrightarrow$ ESP32 (`UART5` $\leftrightarrow$ `Serial2` @ `38400` baud)
-- `STM32 UART5_TX (PC12)` $\rightarrow$ `ESP32 RX2 (GPIO16)`
-- `STM32 UART5_RX (PD2)` $\leftarrow$ `ESP32 TX2 (GPIO17)`
-- `GND` $\leftrightarrow$ `GND`
+### STM32 ↔ ESP32 (`UART5` ↔ `Serial2` @ `38400` baud)
+- `STM32 UART5_TX (PC12)` → `ESP32 RX2 (GPIO16)`
+- `STM32 UART5_RX (PD2)` ← `ESP32 TX2 (GPIO17)`
+- `GND` ↔ `GND`
 
 ### PuTTY (`USART1` via ST-LINK VCP)
 - `115200` baud, 8N1, Flow control: `None`
@@ -101,8 +101,8 @@ Open `http://localhost:8080` in a browser.
 ## 7) Expected End-to-End Hardware Flow
 
 1. Start Flask backend and React frontend; click **Activate Flask Server**.
-2. Scan RFID card on RC522 (`UID:<UID>` $\rightarrow$ `/scan_uid` moves UI to PIN step).
-3. Enter PIN in PuTTY (`AUTH_UID_PIN` $\rightarrow$ `/auth_uid_pin`). Wrong PINs fail immediately without sending an OTP email.
-4. On valid PIN, STM32 requests OTP (`REQ_OTP` $\rightarrow$ `/generate_otp`).
+2. Scan RFID card on RC522 (`UID:<UID>` → `/scan_uid` moves UI to PIN step).
+3. Enter PIN in PuTTY (`AUTH_UID_PIN` → `/auth_uid_pin`). Wrong PINs fail immediately without sending an OTP email.
+4. On valid PIN, STM32 requests OTP (`REQ_OTP` → `/generate_otp`).
 5. Enter 6-digit OTP in PuTTY; STM32 generates hardware-TRNG nonce `R` & IV, computes `SHA256(UID+PIN+OTP+R)`, encrypts with AES-128-CBC, and sends `VERIFY:<IV>:<CIPHER>`.
 6. Backend verifies, issues a single-use session token, and the frontend claims it to display the authorized patient profile.
