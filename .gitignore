@@ -1,0 +1,76 @@
+# =========================
+# Environment & Secrets
+# =========================
+.env
+.env.*
+!.env.example
+backend/uid_pin_db.json
+esp32/**/arduino_secrets.h
+firmware/stm32/Core/Inc/secrets.h
+
+# =========================
+# Python / Flask Backend
+# =========================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.sqlite
+*.db
+
+# =========================
+# Node.js / Vite Frontend
+# =========================
+node_modules/
+dist/
+dist-ssr/
+.output/
+.vinxi/
+.tanstack/
+.nitro/
+.wrangler/
+.dev.vars
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# STM32CubeIDE / Embedded
+# =========================
+Debug/
+Release/
+.metadata/
+.settings/
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+*.o
+*.d
+*.su
+*.cyclo
+
+# =========================
+# Logs, Backups & Editors
+# =========================
+logs/
+*.log
+*.backup
+*.portfix_backup
+*.ackfix_backup
+*.otp_backup
+*.web_backup
+*.bak
+*.tmp
+*.sw?
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
